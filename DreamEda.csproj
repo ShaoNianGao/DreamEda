@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- 输出类型：控制台程序，双击 exe 即可运行 -->
+    <OutputType>Exe</OutputType>
+    <!-- 目标框架：本机已安装 .NET 10 SDK -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- 启用可空引用检查，减少空引用缺陷 -->
+    <Nullable>enable</Nullable>
+    <!-- 启用隐式 using，减少样板代码 -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 生成的可执行文件名为 DreamEda.exe -->
+    <AssemblyName>DreamEda</AssemblyName>
+    <RootNamespace>DreamEda</RootNamespace>
+    <!-- 项目版本：v1.1.1（v1.1 补丁：页面品牌改名、cat_rag 独立发布形态） -->
+    <Version>1.1.1</Version>
+    <AssemblyVersion>1.1.1.0</AssemblyVersion>
+    <FileVersion>1.1.1.0</FileVersion>
+    <Product>Dream EDA</Product>
+    <Description>嘉立创 EDA CLI 桥接、MCP 服务与 RAG 知识库（v1.1.1）</Description>
+    <!-- 全球化不依赖 ICU，减小发布体积 -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- 生成 XML 文档文件，配合每个函数的严格注释，缺注释会在编译期给出警告 -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- v1.1：cat_rag 作为独立子项目，源码合并进本程序并在进程内直接调用 -->
+    <ProjectReference Include="..\cat_rag\rag库.csproj" />
+  </ItemGroup>
+
+</Project>
