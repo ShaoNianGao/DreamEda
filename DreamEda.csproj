@@ -12,12 +12,12 @@
     <!-- 生成的可执行文件名为 DreamEda.exe -->
     <AssemblyName>DreamEda</AssemblyName>
     <RootNamespace>DreamEda</RootNamespace>
-    <!-- 项目版本：v1.1.1（v1.1 补丁：页面品牌改名、cat_rag 独立发布形态） -->
-    <Version>1.1.1</Version>
-    <AssemblyVersion>1.1.1.0</AssemblyVersion>
-    <FileVersion>1.1.1.0</FileVersion>
+    <!-- 项目版本：v1.2（集成开源 KiPI 仿真、内置独立 Python 环境与 kipi_* MCP 工具） -->
+    <Version>1.2.0</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
     <Product>Dream EDA</Product>
-    <Description>嘉立创 EDA CLI 桥接、MCP 服务与 RAG 知识库（v1.1.1）</Description>
+    <Description>嘉立创 EDA CLI 桥接、MCP 服务、RAG 知识库与 KiPI 仿真（v1.2）</Description>
     <!-- 全球化不依赖 ICU，减小发布体积 -->
     <InvariantGlobalization>true</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
@@ -28,6 +28,23 @@
   <ItemGroup>
     <!-- v1.1：cat_rag 作为独立子项目，源码合并进本程序并在进程内直接调用 -->
     <ProjectReference Include="..\cat_rag\rag库.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- v1.2：KiPI 的启动文件（面板启动器、无界面驱动、中文翻译层与文案表）嵌入程序集，运行时释放到 kipi_env\launcher。
+         只嵌入 .py 与 .json，避免把本地验证时产生的 __pycache__\*.pyc 一起打进程序集。 -->
+    <EmbeddedResource Include="Kipi\Resources\*.py" />
+    <EmbeddedResource Include="Kipi\Resources\*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 兜底排除规则：任何 __pycache__ 目录与 *.pyc 都不得进入程序集。
+         即使将来把嵌入范围放宽成 ** 递归，或有人在验证时 import 了 Resources 下的模块产生字节码缓存，
+         这些文件也不会被打进 DreamEda.exe。 -->
+    <EmbeddedResource Remove="Kipi\Resources\**\__pycache\**\*" />
+    <EmbeddedResource Remove="Kipi\Resources\**\*.pyc" />
+    <None Remove="Kipi\Resources\**\__pycache\**\*" />
+    <None Remove="Kipi\Resources\**\*.pyc" />
   </ItemGroup>
 
 </Project>

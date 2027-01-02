@@ -22,13 +22,18 @@ public sealed class McpServiceManager : IAsyncDisposable
 
     /// <summary>
     /// 构造服务管理器。
-    /// 功能描述：用给定的 CLI 客户端创建工具执行器与默认工具注册表；传入 RAG 客户端提供者时同时登记 v1.1 的 RAG 工具。
+    /// 功能描述：用给定的 CLI 客户端创建工具执行器与默认工具注册表；传入 RAG 客户端提供者时同时登记 v1.1 的 RAG 工具，
+    /// 传入 KiPI 服务提供者时同时登记 v1.2 的 KiPI 仿真工具。
     /// </summary>
     /// <param name="client">嘉立创 CLI 客户端。</param>
     /// <param name="ragProvider">RAG 客户端提供者；为 null 表示不登记 RAG 工具。</param>
-    public McpServiceManager(LcedaCliClient client, Func<Rag.IRagClient?>? ragProvider = null)
+    /// <param name="kipiProvider">KiPI 服务提供者；为 null 表示不登记 KiPI 工具。</param>
+    public McpServiceManager(
+        LcedaCliClient client,
+        Func<Rag.IRagClient?>? ragProvider = null,
+        Func<Kipi.KipiService?>? kipiProvider = null)
     {
-        var registry = McpTools.CreateDefault(ragProvider);
+        var registry = McpTools.CreateDefault(ragProvider, kipiProvider);
         _server = new McpServer(registry, new McpToolExecutor(client));
     }
 

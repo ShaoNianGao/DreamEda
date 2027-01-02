@@ -11,8 +11,8 @@ public static class AppInfo
     /// <summary>产品名称。</summary>
     public const string ProductName = "Dream EDA";
 
-    /// <summary>版本号（v1.1.1：页面品牌改名 + cat_rag 独立发布形态）。</summary>
-    public const string Version = "1.1.1";
+    /// <summary>版本号（v1.2：集成开源 KiPI 仿真、内置独立 Python 环境与 kipi_* MCP 工具）。</summary>
+    public const string Version = "1.2.0";
 
     /// <summary>MCP 服务端名称（对外暴露给客户端）。</summary>
     public const string ServerName = "dream-eda";

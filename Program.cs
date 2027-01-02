@@ -86,6 +86,10 @@ internal static class Program
 
         var state = new AppState { Options = options };
 
+        // v1.2：创建 KiPI 服务（内置独立 Python 环境）并打印开源声明
+        state.Kipi = new Kipi.KipiService(Kipi.KipiEnvironment.Resolve(options.KipiEnv));
+        Kipi.KipiNotice.Print(state.Kipi.Environment.EnvRoot);
+
         // 第一步：与本机嘉立创 EDA CLI 的连通性测试
         var location = LcedaCliLocator.Locate(options.CliPath);
         var report = await ConnectivityTester.RunAsync(location, cts.Token);

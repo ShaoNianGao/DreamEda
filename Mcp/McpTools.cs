@@ -17,11 +17,15 @@ public static class McpTools
 
     /// <summary>
     /// 创建默认工具注册表。
-    /// 功能描述：登记 v1.0 暴露的全部 CLI 封装工具；传入 RAG 客户端提供者时追加 v1.1 的 RAG 工具。
+    /// 功能描述：登记 v1.0 暴露的全部 CLI 封装工具；传入 RAG 客户端提供者时追加 v1.1 的 RAG 工具；
+    /// 传入 KiPI 服务提供者时追加 v1.2 的 KiPI 仿真工具。
     /// </summary>
     /// <param name="ragProvider">RAG 客户端提供者；为 null 表示不登记 RAG 工具。</param>
+    /// <param name="kipiProvider">KiPI 服务提供者；为 null 表示不登记 KiPI 工具。</param>
     /// <returns>工具注册表。</returns>
-    public static McpToolRegistry CreateDefault(Func<Rag.IRagClient?>? ragProvider = null)
+    public static McpToolRegistry CreateDefault(
+        Func<Rag.IRagClient?>? ragProvider = null,
+        Func<Kipi.KipiService?>? kipiProvider = null)
     {
         var registry = new McpToolRegistry();
 
@@ -558,6 +562,12 @@ public static class McpTools
         if (ragProvider is not null)
         {
             RagMcpTools.AddRagTools(registry, ragProvider);
+        }
+
+        // v1.2：KiPI 仿真工具（内置 Python 环境 + 无界面驱动，不经过嘉立创 CLI）
+        if (kipiProvider is not null)
+        {
+            KipiMcpTools.AddKipiTools(registry, kipiProvider);
         }
 
         return registry;

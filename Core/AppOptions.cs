@@ -64,6 +64,9 @@ public sealed class AppOptions
     /// <summary>RAG 数据根目录；为 null 表示使用 dreameda.rag.json 或默认值。</summary>
     public string? RagDataRoot { get; private set; }
 
+    /// <summary>内置 KiPI 环境根目录；为 null 表示使用环境变量 DREAMEDA_KIPI_ENV 或程序目录下的 kipi_env。</summary>
+    public string? KipiEnv { get; private set; }
+
     /// <summary>是否只显示帮助并退出。</summary>
     public bool ShowHelp { get; private set; }
 
@@ -222,6 +225,16 @@ public sealed class AppOptions
                     options.RagDataRoot = ragData;
                     break;
 
+                case "--kipi-env":
+                    if (!TryNext(args, ref i, out var kipiEnv))
+                    {
+                        options.ParseError = "--kipi-env 需要取值（内置 KiPI 环境目录）";
+                        return options;
+                    }
+
+                    options.KipiEnv = kipiEnv;
+                    break;
+
                 case "--help":
                 case "-h":
                     options.ShowHelp = true;
@@ -269,7 +282,7 @@ public sealed class AppOptions
     /// <returns>帮助文本。</returns>
     public static string HelpText() =>
         """
-        Dream EDA v1.1 —— 嘉立创 EDA CLI 桥接、MCP 服务与 RAG 知识库
+        Dream EDA v1.2 —— 嘉立创 EDA CLI 桥接、MCP 服务、RAG 知识库与 KiPI 仿真
 
         用法：
           DreamEda.exe [选项]
@@ -288,6 +301,7 @@ public sealed class AppOptions
           --rag-port <端口>        RAG Web 页面起始端口（默认 3088，被占用时自动顺延）
           --rag-remote <地址>      本次运行改用远程 RAG 库（HTTP，接口与本地一致）
           --rag-data <目录>        RAG 数据根目录（默认程序目录下的 rag_data）
+          --kipi-env <目录>        内置 KiPI 环境目录（默认环境变量 DREAMEDA_KIPI_ENV 或程序目录下的 kipi_env）
           --no-color               禁用彩色输出
           --help, -h               显示本帮助
           --version, -v            显示版本信息
@@ -295,5 +309,6 @@ public sealed class AppOptions
         终端命令（启动后输入 help -c 查看）：
           help -c / list cli / test / status / mcp / cli / version / clear / exit
           rag help / rag status / rag search / rag ingest / rag ingest-mixed / rag image / rag rerank
+          KiPI -s [板文件] / kipi status / kipi stop / kipi env / kipi analyze <板文件>
         """;
 }

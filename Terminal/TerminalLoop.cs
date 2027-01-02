@@ -52,6 +52,12 @@ public sealed class TerminalLoop
         {
             _commands.AddRange(RagTerminalCommands.Build(_state.Rag));
         }
+
+        // v1.2：KiPI 服务已创建时追加 KiPI 指令族（含 KiPI -s）
+        if (_state.Kipi is not null)
+        {
+            _commands.AddRange(Kipi.KipiTerminalCommands.Build(_state.Kipi));
+        }
     }
 
     /// <summary>
@@ -62,7 +68,7 @@ public sealed class TerminalLoop
     /// <returns>循环结束后的任务。</returns>
     public async Task RunAsync(CancellationToken ct)
     {
-        Ui.Info("输入 help -c 查看支持的终端命令，输入 list cli 查看嘉立创 CLI 接口，输入 rag help 查看 RAG 指令。");
+        Ui.Info("输入 help -c 查看支持的终端命令，输入 list cli 查看嘉立创 CLI 接口，输入 rag help 查看 RAG 指令，输入 KiPI -s 开启 KiPI 面板。");
 
         while (!_exitRequested && !ct.IsCancellationRequested)
         {
@@ -182,6 +188,11 @@ public sealed class TerminalLoop
         if (_state.Rag is not null)
         {
             Ui.WriteLine("        rag status |   rag search 电源滤波   |   rag ingest-mixed --text 说明 --image D:/board.png   |   rag help", Ui.Dim);
+        }
+
+        if (_state.Kipi is not null)
+        {
+            Ui.WriteLine("        KiPI -s [板文件]   |   kipi status   |   kipi env   |   kipi analyze D:/board.kicad_pcb   |   kipi help", Ui.Dim);
         }
     }
 

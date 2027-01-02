@@ -29,12 +29,16 @@ public sealed class AppState
     /// <summary>RAG 服务（v1.1）；未启用或启动失败时为 null。</summary>
     public RagService? Rag { get; set; }
 
+    /// <summary>KiPI 服务（v1.2）；内置环境缺失时仍会创建（工具返回中文错误），未创建为 null。</summary>
+    public Kipi.KipiService? Kipi { get; set; }
+
     /// <summary>最近一次解析到的 CLI 命令目录（list cli 的结果缓存）。</summary>
     public CliCommandCatalog? Catalog { get; set; }
 
     /// <summary>
     /// 确保 CLI 客户端与 MCP 管理器已创建。
-    /// 功能描述：连通性测试通过后调用；若已创建则直接复用。MCP 工具集包含 RAG 工具（当 RAG 服务已启动时）。
+    /// 功能描述：连通性测试通过后调用；若已创建则直接复用。MCP 工具集包含 RAG 工具（当 RAG 服务已启动时）
+    /// 与 KiPI 仿真工具（当 KiPI 服务已创建时）。
     /// </summary>
     public void EnsureClient()
     {
@@ -49,6 +53,6 @@ public sealed class AppState
         }
 
         Client ??= new LcedaCliClient(Location.Path);
-        Mcp ??= new McpServiceManager(Client, () => Rag?.Client);
+        Mcp ??= new McpServiceManager(Client, () => Rag?.Client, () => Kipi);
     }
 }
